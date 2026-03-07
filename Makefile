@@ -18,7 +18,7 @@
 # MICRO-BASIC 2.1 - Makefile
 # =============================================================================
 
-SRC	  = BASIC.C
+SRC	  = BASIC.c
 CFLAGS   = -std=c99 -Wall -Wextra -O2
 
 BIN_DIR  = bin
@@ -54,7 +54,7 @@ dirs:
 # -----------------------------------------------------------------------------
 linux: dirs $(SRC)
 	mkdir -p $(BIN_DIR)/linux
-	gcc $(CFLAGS) -o $(BIN_DIR)/linux/basic $(SRC)
+	gcc $(CFLAGS) -o $(BIN_DIR)/linux/basic $(SRC) tinybeep.c -lasound 
 	$(MAKE) package-linux
 
 # -----------------------------------------------------------------------------

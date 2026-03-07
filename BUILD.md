@@ -31,6 +31,36 @@ sudo apt install build-essential
 
 ---
 
+### Linux (ALSA development headers)
+
+Linux uses Alsa for beep support, install the ALSA development package:
+
+```
+sudo apt install libasound2-dev
+```
+
+This provides:
+
+- `/usr/include/alsa/*.h`
+- The ALSA PCM, mixer, and control APIs
+- `-lasound` for linking
+
+If you see errors like:
+
+```
+fatal error: alsa/asoundlib.h: No such file or directory
+```
+
+or
+
+```
+undefined reference to `snd_pcm_*'
+```
+
+then `libasound2-dev` is missing.
+
+---
+
 ### Windows (MinGW cross‑compiler)
 
 Install MinGW:
@@ -48,25 +78,64 @@ This provides:
 
 ### DOS (ia16‑elf‑gcc)
 
-Install the i86 runtime library (required for `-li86`):
+The ia16 toolchain is provided by the **tkchia/build‑ia16** PPA.  
+Install the repository and packages in this order.
+
+#### 1. Enable the PPA
+
+If needed:
 
 ```
-sudo apt install libi86-ia16-elf
+sudo apt install software-properties-common
 ```
 
-Install the compiler:
+Add the repository:
+
+```
+sudo add-apt-repository ppa:tkchia/build-ia16
+sudo apt update
+```
+
+---
+
+#### 2. Install the compiler
 
 ```
 sudo apt install ia16-elf-gcc
 ```
 
-Verify that `libi86.a` is available:
+This provides:
+
+- `ia16-elf-gcc`
+- `ia16-elf-as`
+- `ia16-elf-ld`
+- Standard ia16 libc and headers
+
+---
+
+#### 3. Install the i86 runtime library (required for `-li86`)
+
+```
+sudo apt install libi86-ia16-elf
+```
+
+This installs `libi86.a`, needed for BIOS‑style routines and DOS memory‑model support.
+
+---
+
+#### 4. Verify installation
 
 ```
 ia16-elf-gcc -print-file-name=libi86.a
 ```
 
-You should see a full path.
+You should see a full path such as:
+
+```
+/usr/lib/ia16-elf/lib/libi86.a
+```
+
+If the output is just `libi86.a`, the library is not installed correctly.
 
 ---
 
@@ -225,6 +294,30 @@ sudo apt install libi86-ia16-elf
 sudo apt install ia16-elf-gcc
 ```
 
+### Missing ALSA headers
+
+If you see:
+
+```
+fatal error: alsa/asoundlib.h: No such file or directory
+```
+
+Install:
+
+```
+sudo apt install libasound2-dev
+```
+
+### Missing ALSA symbols
+
+If you see:
+
+```
+undefined reference to `snd_pcm_*'
+```
+
+Add `-lasound` to your linker flags or install the dev package above.
+
 ---
 
 ## 9. Notes
@@ -232,4 +325,3 @@ sudo apt install ia16-elf-gcc
 - All binaries are isolated per‑platform under `bin/`.
 - All packages are reproducible and self‑contained.
 - The Makefile is designed for clean cross‑platform builds with minimal dependencies.
-

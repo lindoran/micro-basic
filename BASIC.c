@@ -223,11 +223,19 @@ static void  do_out(ubint p, ubint v)     { (void)p; (void)v; }
  * INP/OUT -> no-ops (no user-mode port access on protected-mode OS)
  * ----------------------------------------------------------------------- */
 #  include <time.h>
+#  include <alsa/asoundlib.h>
+#  include "tinybeep.h"  // local public domain beeper
 
 static void do_beep(ubint freq, ubint ms)
 {
-    (void)freq; (void)ms;
-    fputc('\a', stdout); fflush(stdout);
+    //(void)freq; (void)ms;
+    //fputc('\a', stdout); fflush(stdout);
+    snd_lib_error_set_handler(NULL);  /* silence ALSA internal messages */ 
+
+    tinybeep(freq, ms);
+
+
+
 }
 
 static void do_delay(ubint ms)

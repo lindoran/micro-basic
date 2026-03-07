@@ -15,7 +15,7 @@ An academic test, a fun project, a digital what-if.
 
 ## What this is not
 
-An example of a modern, easy to follow, purpose-built BASIC in GCC.
+An example of a modernb, purpose-built BASIC in GCC.
 
 ## What we tried to do
 
